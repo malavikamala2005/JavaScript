@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gram to Pown Calculator</title>
+  <style>
+    body { font-family: Arial; background: #ffe6e6; display: flex; justify-content: center; margin-top: 60px; }
+    .box { background: white; padding: 30px; border-radius: 15px; border: 3px solid #e60000; width: 350px; text-align: center; }
+    h2 { color: #e60000; }
+    input { padding: 12px; width: 90%; font-size: 16px; border: 2px solid #ff4d4d; border-radius: 8px; margin: 8px 0; }
+    button { padding: 12px 20px; font-size: 16px; font-weight: bold; color: white; background: #e60000; border: none; border-radius: 8px; cursor: pointer; margin: 5px; }
+    #result { margin-top: 20px; background: #ffcccc; padding: 15px; border-radius: 10px; color: #990000; font-size: 18px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Gram ⇄ Pown</h2>
+    <input type="number" id="gram" placeholder="Enter Gram">
+    <br>
+    <button onclick="gramToPown()">Gram to Pown</button>
+    <button onclick="pownToGram()">Pown to Gram</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function gramToPown() {
+      let gram = Number(document.getElementById("gram").value);
+      let pown = gram / 8;
+      document.getElementById("result").innerHTML = gram + " Gram = " + pown.toFixed(3) + " Pown";
+    }
+
+    function pownToGram() {
+      let pown = Number(document.getElementById("gram").value);
+      let gram = pown * 8;
+      document.getElementById("result").innerHTML = pown + " Pown = " + gram.toFixed(2) + " Gram";
+    }
+  </script>
+
+</body>
+</html>
