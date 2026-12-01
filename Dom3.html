@@ -1,0 +1,71 @@
+<html>
+<head>
+    <title>Gram to Pavan Converter</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: lightgreen;
+            display:flex;
+            justify-content: center;
+            align-items: center;
+            height:100vh;
+        }
+        .container{
+            background-color: yellow;
+            width:350px;
+            padding:25px;
+            text-align: center;
+            border: 10px;
+            box-shadow: 0 0 10px red;
+
+        }
+        input{
+            width:90%;
+            padding:12px;
+            margin:15px 0;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+        button{
+            background-color: antiquewhite;
+            color:red;
+            padding:12px 25px;
+            border:none;
+            cursor:pointer;
+            border-radius: 5px;
+        }
+        button:hover{
+            background-color: green;
+        }
+        h3{
+            color:green;
+        }
+    </style>
+    </head>
+    <body>
+        <div class="container">
+            <h2>Gram to Pavan Converter</h2>
+            <label>Enter Gold Weight(Grams)</label>
+            <input type="number" id="Grams"placeholder="Enter Grams" step="any">
+            <button onclick="convert()">convert</button>
+            <h3 id="answer">Result:</h3>
+        </div>
+        <script>
+            
+  function convert() {
+    const gramsInput = document.getElementById("Grams");
+    const answerEl = document.getElementById("answer");
+    const grams = parseFloat(gramsInput.value);
+
+    if (isNaN(grams) || grams < 0) {
+      answerEl.textContent = "Result: Please enter a valid weight in grams";
+      return;
+    }
+
+    const pavan = grams / 8;
+    answerEl.textContent = `Result: ${pavan.toFixed(3)} Pavan (${pavan} Pavan)`;
+  }
+</script>
+       
+    </body>
+    </html>
